@@ -1,0 +1,42 @@
+import random
+import time
+
+class Combatiente:
+    def __init__(self, nombre, vida, ataque_max):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque_max = ataque_max
+
+    def esta_vivo(self):
+        return self.vida > 0
+
+    def atacar(self, enemigo):
+        daño = random.randint(5, self.ataque_max)
+        enemigo.vida -= daño
+        print(f"⚔️  {self.nombre} ataca a {enemigo.nombre} por {daño} de daño!")
+
+def iniciar_duelo():
+    jugador = Combatiente("Héroe", 100, 25)
+    rival = Combatiente("Villano", 100, 25)
+    
+    print(f"--- INICIA EL DUELO: {jugador.nombre} vs {rival.nombre} ---")
+    
+    while jugador.esta_vivo() and rival.esta_vivo():
+        # Turno del Jugador
+        jugador.atacar(rival)
+        if not rival.esta_vivo():
+            print(f"🏆 ¡{rival.nombre} ha sido derrotado! Victoria para {jugador.nombre}.")
+            break
+        
+        time.sleep(1) # Pausa dramática
+        
+        # Turno del Rival
+        rival.atacar(jugador)
+        if not jugador.esta_vivo():
+            print(f"💀 {jugador.nombre} ha caído... Fin del juego.")
+        
+        print(f"Vida restante -> {jugador.nombre}: {max(0, jugador.vida)} | {rival.nombre}: {max(0, rival.vida)}\n")
+        time.sleep(1)
+
+if __name__ == "__main__":
+    iniciar_duelo()
